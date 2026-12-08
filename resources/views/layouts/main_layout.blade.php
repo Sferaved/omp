@@ -24,6 +24,9 @@
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0c141c" media="(prefers-color-scheme: dark)">
     <meta name="robots" content="all" />
     <link rel="canonical" href="https://omp.net.ua/" />
     <!-- CSRF Token -->
@@ -115,6 +118,7 @@
     <link href="{{ asset('css/omp-wow.css') }}" rel="stylesheet">
     <link href="{{ asset('css/auto_calc_cost.css') }}" rel="stylesheet">
     <link href="{{ asset('css/uktved.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/night.css') }}" rel="stylesheet">
 </head>
 <body>
 
