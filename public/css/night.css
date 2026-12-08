@@ -100,15 +100,22 @@
         color: var(--night-link) !important;
     }
 
+    /* Browsers rewrite hsl()/ #fff in the style attribute to rgb(),
+       so the selector has to match that serialized value. */
     [style*="hsl(0, 0%, 96%)"],
+    [style*="rgb(245, 245, 245)"],
     [style*="background-color: white"],
     [style*="background-color:white"],
     [style*="background: white"],
     [style*="background-color:#fff"],
     [style*="background-color: #fff"],
     [style*="background:#fff"],
-    [style*="background: #fff"] {
+    [style*="background: #fff"],
+    [style*="background:#ffffff"],
+    [style*="background: #ffffff"],
+    [style*="rgb(255, 255, 255)"] {
         background-color: var(--night-surface) !important;
+        background-image: none !important;
         color: var(--night-text);
     }
 
@@ -534,6 +541,107 @@
 
     /* Third-party blocks (УКТ ЗЕД, новини, курс) keep their own light palette.
        The phone's night theme otherwise turns their blue links muddy. */
+    /* APMP page is a light sheet in the day theme. Night text was
+       already light, so the sheet itself has to go dark too. */
+    .omp-apmp,
+    .omp-apmp__grid article,
+    .omp-apmp__block--source {
+        background: var(--night-surface) !important;
+        color: var(--night-text) !important;
+        border-color: var(--night-line) !important;
+    }
+
+    .omp-apmp h1,
+    .omp-apmp h2,
+    .omp-apmp h3,
+    .omp-apmp__grid h3,
+    .omp-apmp__motto,
+    .omp-apmp__lead,
+    .omp-apmp__values,
+    .omp-apmp__kicker,
+    .omp-apmp__block p,
+    .omp-apmp__block li,
+    .omp-apmp__note {
+        color: var(--night-text) !important;
+    }
+
+    .omp-apmp a:not(.btn) {
+        color: var(--night-link) !important;
+    }
+
+    .omp-apmp__logo-link {
+        display: inline-block;
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 0.4rem 0.8rem;
+    }
+
+    /* presentation.css is linked after this file, so these win with !important. */
+    .pres {
+        color: var(--night-text) !important;
+    }
+
+    .pres h1 {
+        color: #ffffff !important;
+    }
+
+    .pres .lead,
+    .pres .cal-note,
+    .pres .cal-dow,
+    .pres label {
+        color: var(--night-muted) !important;
+    }
+
+    .pres form,
+    .pres .card,
+    .pres input,
+    .pres select,
+    .pres .cal-nav,
+    .pres .slots button {
+        background: #101820 !important;
+        color: var(--night-text) !important;
+        border-color: #6d8ea6 !important;
+    }
+
+    .pres .cal-day {
+        color: #c5d5e4 !important;
+        background: transparent !important;
+    }
+
+    .pres .cal-day.open {
+        background: #1c3044 !important;
+        color: #ffffff !important;
+        border-color: #9bb3c7 !important;
+    }
+
+    .pres .cal-day.full {
+        background: #4a2428 !important;
+        color: #ffd5d8 !important;
+        border-color: #a86a70 !important;
+    }
+
+    .pres .cal-day.open[aria-pressed="true"],
+    .pres .cal-day.full[aria-pressed="true"],
+    .pres .slots button[aria-pressed="true"],
+    .pres .submit,
+    .pres a.zoom {
+        background: #0f7a42 !important;
+        color: #ffffff !important;
+        border-color: #0f7a42 !important;
+    }
+
+    .pres .error {
+        color: #ffb4b4 !important;
+    }
+
+    .btn-success,
+    .btn-success:hover,
+    .btn-success:focus {
+        background-color: #0c6e3c !important;
+        border-color: #0c6e3c !important;
+        color: #ffffff !important;
+    }
+
     iframe {
         color-scheme: light;
         background-color: #ffffff;

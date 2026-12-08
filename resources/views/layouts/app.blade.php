@@ -24,7 +24,7 @@
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/left-nav-style.css') }}">
     <link href="{{ asset('css/appAdd.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/night.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/night.css') }}?v={{ @filemtime(public_path('css/night.css')) ?: '1' }}" rel="stylesheet">
 </head>
 <body>
     <div id="app">

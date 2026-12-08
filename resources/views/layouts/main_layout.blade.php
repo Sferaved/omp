@@ -118,7 +118,7 @@
     <link href="{{ asset('css/omp-wow.css') }}" rel="stylesheet">
     <link href="{{ asset('css/auto_calc_cost.css') }}" rel="stylesheet">
     <link href="{{ asset('css/uktved.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/night.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/night.css') }}?v={{ @filemtime(public_path('css/night.css')) ?: '1' }}" rel="stylesheet">
 </head>
 <body>
 
