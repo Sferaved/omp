@@ -1,0 +1,742 @@
+/* High-contrast night theme.
+   Phone "night theme" otherwise recolors this light site into muddy gray-on-blue.
+   Declaring color-scheme turns that automatic recoloring off and uses these colors. */
+
+:root {
+    color-scheme: light;
+}
+
+/* MDOffice embeds are their own light pages. "only light" keeps the phone
+   from restyling that frame, which stops their scripts. */
+iframe {
+    color-scheme: only light;
+}
+
+/* The service pages put a long heading and a wide frame in one row.
+   Without this the row grows past the window and the left menu is cut off. */
+html,
+body {
+    max-width: 100%;
+}
+
+main .row {
+    margin-left: 0;
+    margin-right: 0;
+    max-width: 100%;
+}
+
+main .row > [class*="col-"] {
+    min-width: 0;
+    max-width: 100%;
+}
+
+h4.gradient,
+h5.gradient,
+.container h4,
+.container h5 {
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    white-space: normal;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --omp-ink: #f4f8fb;
+        --omp-deep: #f7fbff;
+        --omp-glass: #b9e4ff;
+        --omp-leaf: #9cf0c4;
+        --omp-warm: #ffc2a3;
+        --omp-mist: #1a2836;
+        --omp-paper: #121c28;
+        --omp-line: rgba(232, 242, 250, 0.2);
+        --bs-body-color: #f4f7fb;
+        --bs-body-color-rgb: 244, 247, 251;
+        --bs-body-bg: #0c141c;
+        --bs-body-bg-rgb: 12, 20, 28;
+        --bs-emphasis-color: #ffffff;
+        --bs-secondary-color: #d5e2ee;
+        --bs-primary-rgb: 185, 228, 255;
+        --bs-link-color: #b9e4ff;
+        --bs-link-hover-color: #ffffff;
+        --bs-border-color: rgba(232, 242, 250, 0.22);
+        --bs-border-color-translucent: rgba(232, 242, 250, 0.18);
+        --bs-heading-color: #ffffff;
+        --night-bg: #0c141c;
+        --night-surface: #162433;
+        --night-surface-2: #1c3044;
+        --night-text: #f4f7fb;
+        --night-heading: #ffffff;
+        --night-muted: #d5e2ee;
+        --night-link: #b9e4ff;
+        --night-line: rgba(232, 242, 250, 0.22);
+    }
+
+    html,
+    body {
+        background: var(--night-bg) !important;
+        color: var(--night-text) !important;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    .h1, .h2, .h3, .h4, .h5, .h6 {
+        color: var(--night-heading);
+    }
+
+    p, li, label, small, td, th, dt, dd {
+        color: inherit;
+    }
+
+    a {
+        color: var(--night-link);
+        text-decoration-color: rgba(185, 228, 255, 0.85);
+        text-underline-offset: 0.16em;
+    }
+
+    a:hover,
+    a:focus {
+        color: #ffffff;
+    }
+
+    .text-primary,
+    .text-dark,
+    .text-black,
+    .text-body,
+    .link-dark {
+        color: var(--night-heading) !important;
+    }
+
+    .text-secondary,
+    .text-muted,
+    .text-black-50 {
+        color: var(--night-muted) !important;
+    }
+
+    .gradient,
+    .text-opacity-25,
+    .text-opacity-50,
+    .text-opacity-75 {
+        color: var(--night-heading) !important;
+        text-shadow: none !important;
+        --bs-text-opacity: 1;
+    }
+
+    [style*="color:black"],
+    [style*="color: black"],
+    [style*="color:#000"],
+    [style*="color: #000"] {
+        color: var(--night-text) !important;
+    }
+
+    [style*="color:blue"],
+    [style*="color: blue"] {
+        color: var(--night-link) !important;
+    }
+
+    /* Browsers rewrite hsl()/ #fff in the style attribute to rgb(),
+       so the selector has to match that serialized value. */
+    [style*="hsl(0, 0%, 96%)"],
+    [style*="rgb(245, 245, 245)"],
+    [style*="background-color: white"],
+    [style*="background-color:white"],
+    [style*="background: white"],
+    [style*="background-color:#fff"],
+    [style*="background-color: #fff"],
+    [style*="background:#fff"],
+    [style*="background: #fff"],
+    [style*="background:#ffffff"],
+    [style*="background: #ffffff"],
+    [style*="rgb(255, 255, 255)"] {
+        background-color: var(--night-surface) !important;
+        background-image: none !important;
+        color: var(--night-text);
+    }
+
+    .bg-white,
+    .bg-light,
+    .navbar.bg-white {
+        background-color: #101922 !important;
+        color: var(--night-text);
+    }
+
+    .navbar {
+        --bs-navbar-color: #f4f7fb;
+        --bs-navbar-hover-color: #ffffff;
+        --bs-navbar-disabled-color: rgba(244, 247, 251, 0.45);
+        --bs-navbar-active-color: #ffffff;
+        --bs-navbar-brand-color: #ffffff;
+        --bs-navbar-brand-hover-color: #ffffff;
+        --bs-navbar-toggler-border-color: rgba(244, 247, 251, 0.45);
+        --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28244, 247, 251, 0.92%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        border-bottom: 1px solid var(--night-line);
+    }
+
+    .navbar-brand,
+    .nav-link,
+    .navbar .gradient {
+        color: var(--night-heading) !important;
+        text-shadow: none !important;
+    }
+
+    .dropdown-menu {
+        background-color: var(--night-surface);
+        border-color: var(--night-line);
+        color: var(--night-text);
+    }
+
+    .dropdown-item {
+        color: var(--night-text);
+    }
+
+    .dropdown-item:hover,
+    .dropdown-item:focus {
+        background-color: var(--night-surface-2);
+        color: #ffffff;
+    }
+
+    .card {
+        --bs-card-bg: #162433;
+        --bs-card-color: #f4f7fb;
+        --bs-card-cap-bg: #1c3044;
+        --bs-card-cap-color: #ffffff;
+        --bs-card-border-color: rgba(232, 242, 250, 0.18);
+        background-color: var(--night-surface);
+        color: var(--night-text);
+        border-color: var(--night-line);
+    }
+
+    .card-header,
+    .card-footer {
+        color: var(--night-heading);
+        background-color: var(--night-surface-2);
+        border-color: var(--night-line);
+    }
+
+    .list-group {
+        --bs-list-group-color: #f4f7fb;
+        --bs-list-group-bg: #162433;
+        --bs-list-group-border-color: rgba(232, 242, 250, 0.18);
+        --bs-list-group-action-color: #f4f7fb;
+        --bs-list-group-action-hover-color: #ffffff;
+        --bs-list-group-action-hover-bg: #1c3044;
+        --bs-list-group-action-active-color: #ffffff;
+        --bs-list-group-action-active-bg: #234058;
+    }
+
+    .list-group-item {
+        color: var(--night-text);
+        background-color: var(--night-surface);
+        border-color: var(--night-line);
+    }
+
+    .list-group-item a,
+    .list-group-item a:visited {
+        color: var(--night-link);
+        font-weight: 600;
+    }
+
+    .accordion {
+        --bs-accordion-color: #f4f7fb;
+        --bs-accordion-bg: #121c28;
+        --bs-accordion-border-color: rgba(232, 242, 250, 0.22);
+        --bs-accordion-btn-color: #f7fbff;
+        --bs-accordion-btn-bg: #182838;
+        --bs-accordion-active-color: #ffffff;
+        --bs-accordion-active-bg: #1d3348;
+        --bs-accordion-btn-focus-border-color: #b9e4ff;
+        --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem rgba(185, 228, 255, 0.35);
+        --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23f4f7fb'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+        --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    }
+
+    .accordion-item {
+        background-color: #121c28;
+        color: var(--night-text);
+        border-color: var(--night-line);
+    }
+
+    .accordion-button {
+        color: var(--night-heading);
+        background-color: #182838;
+    }
+
+    .accordion-button:not(.collapsed) {
+        color: #ffffff;
+        background-color: #1d3348;
+    }
+
+    .accordion-body {
+        background-color: #121c28;
+        color: var(--night-text);
+    }
+
+    .form-control,
+    .form-select,
+    textarea,
+    .form-control:focus,
+    .form-select:focus {
+        color: var(--night-text);
+        background-color: #101820;
+        border-color: #9bb3c7;
+    }
+
+    .form-control::placeholder {
+        color: #c5d4e2;
+    }
+
+    .form-label,
+    .col-form-label,
+    .form-check-label {
+        color: var(--night-text);
+    }
+
+    .btn-outline-success,
+    .btn-outline-success:visited {
+        --bs-btn-color: #c8f8dc;
+        --bs-btn-border-color: #9cf0c4;
+        --bs-btn-hover-color: #0c141c;
+        --bs-btn-hover-bg: #9cf0c4;
+        --bs-btn-hover-border-color: #9cf0c4;
+        --bs-btn-active-color: #0c141c;
+        --bs-btn-active-bg: #9cf0c4;
+        --bs-btn-active-border-color: #9cf0c4;
+        --bs-btn-disabled-color: #c8f8dc;
+        --bs-btn-disabled-border-color: #9cf0c4;
+        color: #c8f8dc;
+        border-color: #9cf0c4;
+    }
+
+    .btn-outline-primary,
+    .btn-outline-primary:visited {
+        --bs-btn-color: #d7efff;
+        --bs-btn-border-color: #b9e4ff;
+        --bs-btn-hover-color: #0c141c;
+        --bs-btn-hover-bg: #b9e4ff;
+        --bs-btn-hover-border-color: #b9e4ff;
+        --bs-btn-active-color: #0c141c;
+        --bs-btn-active-bg: #b9e4ff;
+        --bs-btn-active-border-color: #b9e4ff;
+        --bs-btn-disabled-color: #d7efff;
+        --bs-btn-disabled-border-color: #b9e4ff;
+        color: #d7efff;
+        border-color: #b9e4ff;
+    }
+
+    .btn-outline-secondary,
+    .btn-outline-secondary:visited {
+        --bs-btn-color: #f4f7fb;
+        --bs-btn-border-color: #d5e2ee;
+        --bs-btn-hover-color: #0c141c;
+        --bs-btn-hover-bg: #d5e2ee;
+        --bs-btn-hover-border-color: #d5e2ee;
+        --bs-btn-active-color: #0c141c;
+        --bs-btn-active-bg: #d5e2ee;
+        --bs-btn-active-border-color: #d5e2ee;
+        color: #f4f7fb;
+        border-color: #d5e2ee;
+    }
+
+    .btn-success {
+        --bs-btn-color: #ffffff;
+        --bs-btn-bg: #0f8a4e;
+        --bs-btn-border-color: #0f8a4e;
+        --bs-btn-hover-color: #ffffff;
+        --bs-btn-hover-bg: #14a85e;
+        --bs-btn-hover-border-color: #14a85e;
+        color: #ffffff;
+    }
+
+    .btn-primary {
+        --bs-btn-color: #0c141c;
+        --bs-btn-bg: #b9e4ff;
+        --bs-btn-border-color: #b9e4ff;
+        --bs-btn-hover-color: #0c141c;
+        --bs-btn-hover-bg: #ffffff;
+        --bs-btn-hover-border-color: #ffffff;
+        color: #0c141c;
+    }
+
+    .table {
+        --bs-table-color: #f4f7fb;
+        --bs-table-bg: transparent;
+        --bs-table-border-color: rgba(232, 242, 250, 0.2);
+        color: var(--night-text);
+    }
+
+    .alert {
+        color: var(--night-text);
+        background-color: var(--night-surface);
+        border-color: var(--night-line);
+    }
+
+    .alert-danger {
+        color: #ffe4e6;
+        background-color: #4a1520;
+        border-color: #ffb3bd;
+    }
+
+    .alert-success {
+        color: #e7fff3;
+        background-color: #0d3b28;
+        border-color: #9cf0c4;
+    }
+
+    footer,
+    footer.text-muted,
+    footer .text-muted {
+        color: var(--night-muted) !important;
+    }
+
+    footer a {
+        color: var(--night-link);
+    }
+
+    .header a,
+    .borderElement {
+        background-color: #1a2c3e;
+        color: var(--night-text) !important;
+        border-color: rgba(185, 228, 255, 0.65);
+    }
+
+    .popup {
+        background: var(--night-surface);
+        color: var(--night-text);
+        border-color: rgba(185, 228, 255, 0.35);
+    }
+
+    .popup h2,
+    .popup h3,
+    .popup h5 {
+        color: #9cf0c4;
+        text-shadow: none;
+    }
+
+    .popup a {
+        color: var(--night-link);
+    }
+
+    .omp-strip,
+    .omp-strip--ai {
+        background: var(--night-surface);
+        border-color: var(--night-line);
+        color: var(--night-text);
+    }
+
+    .omp-strip h2,
+    .omp-feature h3,
+    .omp-news-title,
+    .omp-section-title,
+    .omp-product-card h2,
+    .omp-product-mini h3 {
+        color: var(--night-heading);
+    }
+
+    .omp-strip p,
+    .omp-feature small,
+    .omp-ai-points,
+    .omp-product-card p,
+    .omp-product-mini p {
+        color: var(--night-text);
+    }
+
+    .omp-ai-pill {
+        background: rgba(185, 228, 255, 0.12);
+        border-color: rgba(185, 228, 255, 0.4);
+        color: var(--night-heading);
+    }
+
+    .omp-product-card,
+    .omp-product-mini {
+        background: var(--night-surface);
+        border-color: var(--night-line);
+        color: var(--night-text);
+    }
+
+    .omp-product-card--ai {
+        background: linear-gradient(145deg, #173044 0%, #14362e 100%);
+        border-color: rgba(156, 240, 196, 0.35);
+    }
+
+    .omp-quote {
+        background: rgba(12, 20, 28, 0.55);
+        color: var(--night-text) !important;
+        border-left-color: #9cf0c4;
+    }
+
+    .omp-btn--primary,
+    .omp-btn--primary:hover,
+    .omp-btn--primary:visited {
+        color: #ffffff;
+    }
+
+    .omp-btn--meet,
+    .omp-btn--meet:hover,
+    .omp-btn--meet:visited {
+        background: #f4f8fb;
+        color: #0c2438;
+    }
+
+    .omp-btn--ghost,
+    .omp-btn--ghost:visited {
+        color: #f4f8fb;
+        border-color: rgba(244, 248, 251, 0.7);
+    }
+
+    .omp-brand__name,
+    .omp-brand__name:hover,
+    .omp-brand__name:focus,
+    .omp-brand__name:visited {
+        color: #f7fbff !important;
+        text-shadow: none;
+    }
+
+    .omp-apmp-bar,
+    .omp-apmp-bar:hover,
+    .omp-apmp-bar:visited {
+        color: #f7fbff;
+    }
+
+    .omp-apmp__block h2,
+    .omp-apmp__grid h3 {
+        color: #f7fbff;
+    }
+
+    .omp-apmp__block p,
+    .omp-apmp__block li,
+    .omp-apmp__grid p {
+        color: #f4f7fb;
+    }
+
+    .omp-apmp__note {
+        color: #d5e2ee !important;
+    }
+
+    .omp-apmp__grid article,
+    .omp-apmp__block--source {
+        background: var(--night-surface);
+        border-color: var(--night-line);
+    }
+
+    .omp-promo:not(.omp-promo--hero) .omp-promo__inner {
+        background: #14352c;
+        border-color: #9cf0c4;
+    }
+
+    .omp-promo:not(.omp-promo--hero) .omp-promo__title,
+    .omp-promo:not(.omp-promo--hero) .omp-promo__off {
+        color: #d8ffe9;
+    }
+
+    .omp-promo:not(.omp-promo--hero) .omp-promo__code {
+        background: #0c141c;
+        color: #f4fff8;
+        border-color: #9cf0c4;
+    }
+
+    .omp-promo:not(.omp-promo--hero) .omp-promo__until,
+    .omp-promo:not(.omp-promo--hero) .omp-promo__note {
+        color: #d5e2ee;
+    }
+
+    .omp-brand__apmp,
+    .omp-brand__apmp:visited {
+        color: #0c4a30;
+        background: #ffffff;
+        border-color: #9cf0c4;
+    }
+
+    .omp-hero__brand span,
+    .omp-hero__lead,
+    .omp-hero__trial-copy em,
+    .omp-hero__price,
+    .omp-hero__price span,
+    .omp-hero__price em {
+        opacity: 1;
+        color: #f7fbff;
+    }
+
+    .omp-hero__price b {
+        color: #b6f3cf;
+    }
+
+    .older a,
+    .olderOne a {
+        color: var(--night-text);
+    }
+
+    .blockquote-3 {
+        color: var(--night-text);
+    }
+
+    .blockquote-3:after {
+        border-color: var(--night-surface) transparent transparent var(--night-surface);
+    }
+
+    /* Third-party blocks (УКТ ЗЕД, новини, курс) keep their own light palette.
+       The phone's night theme otherwise turns their blue links muddy. */
+    /* APMP page is a light sheet in the day theme. Night text was
+       already light, so the sheet itself has to go dark too. */
+    .omp-apmp,
+    .omp-apmp__grid article,
+    .omp-apmp__block--source {
+        background: var(--night-surface) !important;
+        color: var(--night-text) !important;
+        border-color: var(--night-line) !important;
+    }
+
+    .omp-apmp h1,
+    .omp-apmp h2,
+    .omp-apmp h3,
+    .omp-apmp__grid h3,
+    .omp-apmp__motto,
+    .omp-apmp__lead,
+    .omp-apmp__values,
+    .omp-apmp__kicker,
+    .omp-apmp__block p,
+    .omp-apmp__block li,
+    .omp-apmp__note {
+        color: var(--night-text) !important;
+    }
+
+    .omp-apmp a:not(.btn) {
+        color: var(--night-link) !important;
+    }
+
+    .omp-apmp__logo-link {
+        display: inline-block;
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 0.4rem 0.8rem;
+    }
+
+    /* presentation.css is linked after this file, so these win with !important. */
+    .pres {
+        color: var(--night-text) !important;
+    }
+
+    .pres h1 {
+        color: #ffffff !important;
+    }
+
+    .pres .lead,
+    .pres .cal-note,
+    .pres .cal-dow,
+    .pres label {
+        color: var(--night-muted) !important;
+    }
+
+    .pres form,
+    .pres .card,
+    .pres input,
+    .pres select,
+    .pres .cal-nav,
+    .pres .slots button {
+        background: #101820 !important;
+        color: var(--night-text) !important;
+        border-color: #6d8ea6 !important;
+    }
+
+    .pres .cal-day {
+        color: #c5d5e4 !important;
+        background: transparent !important;
+    }
+
+    .pres .cal-day.open {
+        background: #1c3044 !important;
+        color: #ffffff !important;
+        border-color: #9bb3c7 !important;
+    }
+
+    .pres .cal-day.full {
+        background: #4a2428 !important;
+        color: #ffd5d8 !important;
+        border-color: #a86a70 !important;
+    }
+
+    .pres .cal-day.open[aria-pressed="true"],
+    .pres .cal-day.full[aria-pressed="true"],
+    .pres .slots button[aria-pressed="true"],
+    .pres .submit,
+    .pres a.zoom {
+        background: #0f7a42 !important;
+        color: #ffffff !important;
+        border-color: #0f7a42 !important;
+    }
+
+    .pres .error {
+        color: #ffb4b4 !important;
+    }
+
+    .btn-success,
+    .btn-success:hover,
+    .btn-success:focus {
+        background-color: #0c6e3c !important;
+        border-color: #0c6e3c !important;
+        color: #ffffff !important;
+    }
+
+    iframe {
+        color-scheme: only light;
+        background-color: #ffffff;
+        display: block;
+        max-width: 100%;
+        box-sizing: border-box;
+        border: 0;
+    }
+
+    ::selection {
+        background: #2a6f9f;
+        color: #ffffff;
+    }
+}
+
+@media (max-width: 767.98px) {
+    [style*="margin: 10px"] {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+}
+
+@media (prefers-color-scheme: dark) and (max-width: 767.98px) {
+    body {
+        font-size: 16px;
+    }
+
+    .navbar .row > span[class*="col-"] {
+        flex: 1 1 46%;
+        width: auto;
+        max-width: 100%;
+    }
+
+    iframe.container-fluid {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .omp-strip p,
+    .accordion-body,
+    .accordion-body p,
+    .accordion-body li {
+        text-align: start;
+    }
+
+    .navbar .btn {
+        font-weight: 700;
+    }
+
+    h4.text-primary,
+    .container h4,
+    .container h5 {
+        color: #ffffff !important;
+        text-shadow: none !important;
+    }
+
+    .list-group-item {
+        font-size: 1rem;
+    }
+
+    .list-group-item a,
+    .list-group-item a:visited {
+        color: #d7efff;
+    }
+}
