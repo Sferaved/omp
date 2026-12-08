@@ -6,6 +6,34 @@
     color-scheme: light;
 }
 
+/* The service pages put a long heading and a wide frame in one row.
+   Without this the row grows past the window and the left menu is cut off. */
+html,
+body {
+    overflow-x: clip;
+    max-width: 100%;
+}
+
+main .row {
+    margin-left: 0;
+    margin-right: 0;
+    max-width: 100%;
+}
+
+main .row > [class*="col-"] {
+    min-width: 0;
+    max-width: 100%;
+}
+
+h4.gradient,
+h5.gradient,
+.container h4,
+.container h5 {
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    white-space: normal;
+}
+
 @media (prefers-color-scheme: dark) {
     :root {
         color-scheme: dark;
@@ -647,7 +675,8 @@
         background-color: #ffffff;
         display: block;
         width: 100% !important;
-        max-width: 100%;
+        max-width: 100% !important;
+        box-sizing: border-box;
         border: 0;
         border-radius: 12px;
         box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
