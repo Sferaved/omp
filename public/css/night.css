@@ -60,10 +60,6 @@
         text-underline-offset: 0.16em;
     }
 
-    a:visited {
-        color: #d8c9ff;
-    }
-
     a:hover,
     a:focus {
         color: #ffffff;
@@ -428,9 +424,99 @@
     }
 
     .omp-btn--primary,
-    .omp-btn--primary:hover {
+    .omp-btn--primary:hover,
+    .omp-btn--primary:visited {
+        color: #ffffff;
+    }
+
+    .omp-btn--meet,
+    .omp-btn--meet:hover,
+    .omp-btn--meet:visited {
         background: #f4f8fb;
         color: #0c2438;
+    }
+
+    .omp-btn--ghost,
+    .omp-btn--ghost:visited {
+        color: #f4f8fb;
+        border-color: rgba(244, 248, 251, 0.7);
+    }
+
+    .omp-brand__name,
+    .omp-brand__name:hover,
+    .omp-brand__name:focus,
+    .omp-brand__name:visited {
+        color: #f7fbff !important;
+        text-shadow: none;
+    }
+
+    .omp-apmp-bar,
+    .omp-apmp-bar:hover,
+    .omp-apmp-bar:visited {
+        color: #f7fbff;
+    }
+
+    .omp-apmp__block h2,
+    .omp-apmp__grid h3 {
+        color: #f7fbff;
+    }
+
+    .omp-apmp__block p,
+    .omp-apmp__block li,
+    .omp-apmp__grid p {
+        color: #f4f7fb;
+    }
+
+    .omp-apmp__note {
+        color: #d5e2ee !important;
+    }
+
+    .omp-apmp__grid article,
+    .omp-apmp__block--source {
+        background: var(--night-surface);
+        border-color: var(--night-line);
+    }
+
+    .omp-promo:not(.omp-promo--hero) .omp-promo__inner {
+        background: #14352c;
+        border-color: #9cf0c4;
+    }
+
+    .omp-promo:not(.omp-promo--hero) .omp-promo__title,
+    .omp-promo:not(.omp-promo--hero) .omp-promo__off {
+        color: #d8ffe9;
+    }
+
+    .omp-promo:not(.omp-promo--hero) .omp-promo__code {
+        background: #0c141c;
+        color: #f4fff8;
+        border-color: #9cf0c4;
+    }
+
+    .omp-promo:not(.omp-promo--hero) .omp-promo__until,
+    .omp-promo:not(.omp-promo--hero) .omp-promo__note {
+        color: #d5e2ee;
+    }
+
+    .omp-brand__apmp,
+    .omp-brand__apmp:visited {
+        color: #0c4a30;
+        background: #ffffff;
+        border-color: #9cf0c4;
+    }
+
+    .omp-hero__brand span,
+    .omp-hero__lead,
+    .omp-hero__trial-copy em,
+    .omp-hero__price,
+    .omp-hero__price span,
+    .omp-hero__price em {
+        opacity: 1;
+        color: #f7fbff;
+    }
+
+    .omp-hero__price b {
+        color: #b6f3cf;
     }
 
     .older a,
@@ -451,7 +537,12 @@
     iframe {
         color-scheme: light;
         background-color: #ffffff;
+        display: block;
+        width: 100% !important;
         max-width: 100%;
+        border: 0;
+        border-radius: 12px;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
     }
 
     ::selection {
@@ -460,9 +551,27 @@
     }
 }
 
+@media (max-width: 767.98px) {
+    [style*="margin: 10px"] {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+}
+
 @media (prefers-color-scheme: dark) and (max-width: 767.98px) {
     body {
         font-size: 16px;
+    }
+
+    .navbar .row > span[class*="col-"] {
+        flex: 1 1 46%;
+        width: auto;
+        max-width: 100%;
+    }
+
+    iframe.container-fluid {
+        padding-left: 0;
+        padding-right: 0;
     }
 
     .omp-strip p,
