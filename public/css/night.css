@@ -6,11 +6,16 @@
     color-scheme: light;
 }
 
+/* MDOffice embeds are their own light pages. "only light" keeps the phone
+   from restyling that frame, which stops their scripts. */
+iframe {
+    color-scheme: only light;
+}
+
 /* The service pages put a long heading and a wide frame in one row.
    Without this the row grows past the window and the left menu is cut off. */
 html,
 body {
-    overflow-x: clip;
     max-width: 100%;
 }
 
@@ -671,15 +676,12 @@ h5.gradient,
     }
 
     iframe {
-        color-scheme: light;
+        color-scheme: only light;
         background-color: #ffffff;
         display: block;
-        width: 100% !important;
-        max-width: 100% !important;
+        max-width: 100%;
         box-sizing: border-box;
         border: 0;
-        border-radius: 12px;
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
     }
 
     ::selection {
