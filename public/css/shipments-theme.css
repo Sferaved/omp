@@ -1,0 +1,405 @@
+/* Shipments journal theme.
+   html.theme-light and html.theme-dark come from the navbar toggle
+   (saved in localStorage). Without a saved choice the page follows the system. */
+
+html.theme-light,
+html.theme-light:has(body.page-shipments) {
+    color-scheme: only light;
+}
+
+html.theme-dark,
+html.theme-dark:has(body.page-shipments) {
+    color-scheme: only dark;
+}
+
+/* Light theme keeps the pink planned and green done colors.
+   These beat the white cell background and the striped inset shadow. */
+html.theme-light body.page-shipments #shipment-table.table-striped > tbody > tr:nth-of-type(odd) > td.status-planned,
+html.theme-light body.page-shipments #shipment-table.table-striped > tbody > tr:nth-of-type(even) > td.status-planned,
+html.theme-light body.page-shipments #shipment-table > tbody > tr > td.status-planned,
+html.theme-light body.page-shipments #shipment-table select.load-status.is-planned,
+html.theme-light body.page-shipments #shipment-table .load-status.is-planned,
+html.theme-light body.page-shipments select.load-status.is-planned,
+html.theme-light body.page-shipments td.is-planned,
+html.theme-light body.page-shipments .filter-picked.is-planned,
+html.theme-light body.page-shipments .filter-picked.is-planned a,
+html.theme-light body.page-shipments .filter-option.is-planned,
+html.theme-light body.page-shipments .filter-option.is-planned label,
+html.theme-light body.page-shipments .filter-option.is-planned a {
+    --bs-table-bg: #f6d5d5;
+    --bs-table-accent-bg: #f6d5d5;
+    background: #f6d5d5 !important;
+    background-color: #f6d5d5 !important;
+    background-image: none !important;
+    border-color: #e7b0b0 !important;
+    color: #9b3a3a !important;
+    box-shadow: inset 0 0 0 9999px #f6d5d5 !important;
+    font-weight: 600;
+}
+
+html.theme-light body.page-shipments #shipment-table.table-striped > tbody > tr:nth-of-type(odd) > td.status-done,
+html.theme-light body.page-shipments #shipment-table.table-striped > tbody > tr:nth-of-type(even) > td.status-done,
+html.theme-light body.page-shipments #shipment-table > tbody > tr > td.status-done,
+html.theme-light body.page-shipments #shipment-table select.load-status.is-done,
+html.theme-light body.page-shipments #shipment-table .load-status.is-done,
+html.theme-light body.page-shipments select.load-status.is-done,
+html.theme-light body.page-shipments td.is-done,
+html.theme-light body.page-shipments .filter-picked.is-done,
+html.theme-light body.page-shipments .filter-picked.is-done a,
+html.theme-light body.page-shipments .filter-option.is-done,
+html.theme-light body.page-shipments .filter-option.is-done label,
+html.theme-light body.page-shipments .filter-option.is-done a {
+    --bs-table-bg: #cfe8d4;
+    --bs-table-accent-bg: #cfe8d4;
+    background: #cfe8d4 !important;
+    background-color: #cfe8d4 !important;
+    background-image: none !important;
+    border-color: #a9d4b4 !important;
+    color: #1e6b45 !important;
+    box-shadow: inset 0 0 0 9999px #cfe8d4 !important;
+    font-weight: 600;
+}
+
+html.theme-light body.page-shipments select.load-status option[value="planned"] {
+    background-color: #f6d5d5;
+    color: #9b3a3a;
+}
+
+html.theme-light body.page-shipments select.load-status option[value="done"] {
+    background-color: #cfe8d4;
+    color: #1e6b45;
+}
+
+html.theme-light body.page-shipments #shipment-theme-toggle {
+    color: #1b4f86;
+    border-color: #1b4f86;
+    background: #fff;
+}
+
+
+
+    html.theme-dark body.page-shipments {
+        background: #0e1622;
+        color: #e7eef6;
+    }
+
+    html.theme-dark body.page-shipments h1,
+    html.theme-dark body.page-shipments h2,
+    html.theme-dark body.page-shipments h3,
+    html.theme-dark body.page-shipments .h5 {
+        color: #f4f8fc;
+    }
+
+    html.theme-dark body.page-shipments .text-muted {
+        color: #b7c3d1 !important;
+    }
+
+    html.theme-dark body.page-shipments main a:not(.btn) {
+        color: #9ecbff;
+    }
+
+    html.theme-dark body.page-shipments main a:not(.btn):hover {
+        color: #d5e8ff;
+    }
+
+    html.theme-dark body.page-shipments .navbar.bg-white,
+    html.theme-dark body.page-shipments .navbar {
+        --bs-navbar-color: #e7eef6;
+        --bs-navbar-hover-color: #ffffff;
+        --bs-navbar-active-color: #ffffff;
+        --bs-navbar-brand-color: #ffffff;
+        --bs-navbar-brand-hover-color: #ffffff;
+        --bs-navbar-toggler-border-color: rgba(231, 238, 246, 0.35);
+        background-color: #101820 !important;
+        color: #e7eef6;
+        border-bottom: 1px solid #243044;
+        box-shadow: none !important;
+    }
+
+    html.theme-dark body.page-shipments .dropdown-menu {
+        --bs-dropdown-color: #e7eef6;
+        --bs-dropdown-bg: #1a2533;
+        --bs-dropdown-border-color: #314056;
+        --bs-dropdown-link-color: #e7eef6;
+        --bs-dropdown-link-hover-color: #ffffff;
+        --bs-dropdown-link-hover-bg: #243044;
+        --bs-dropdown-link-active-color: #ffffff;
+        --bs-dropdown-link-active-bg: #1b4f86;
+        --bs-dropdown-header-color: #b7c3d1;
+    }
+
+    html.theme-dark body.page-shipments .card {
+        --bs-card-bg: #16202e;
+        --bs-card-color: #e7eef6;
+        --bs-card-cap-bg: #1c2738;
+        --bs-card-border-color: #314056;
+        color: #e7eef6;
+    }
+
+    html.theme-dark body.page-shipments .bg-white:not(.navbar) {
+        background-color: #16202e !important;
+        color: #e7eef6;
+    }
+
+    html.theme-dark body.page-shipments .form-label,
+    html.theme-dark body.page-shipments label {
+        color: #d5deea;
+    }
+
+    html.theme-dark body.page-shipments .form-text {
+        color: #b7c3d1;
+    }
+
+    html.theme-dark body.page-shipments .form-control,
+    html.theme-dark body.page-shipments .form-select {
+        background-color: #1a2533;
+        color: #e7eef6;
+        border-color: #3d4e64;
+    }
+
+    html.theme-dark body.page-shipments .form-control:focus,
+    html.theme-dark body.page-shipments .form-select:focus {
+        background-color: #1a2533;
+        color: #e7eef6;
+        border-color: #86b7fe;
+        box-shadow: 0 0 0 0.2rem rgba(110, 168, 254, 0.28);
+    }
+
+    html.theme-dark body.page-shipments .form-control::placeholder {
+        color: #8b9bb0;
+    }
+
+    html.theme-dark body.page-shipments .form-select {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23e7eef6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    }
+
+    html.theme-dark body.page-shipments .shipment-date-btn {
+        color: #d5deea;
+    }
+
+    html.theme-dark body.page-shipments .alert-info {
+        --bs-alert-color: #d6ecff;
+        --bs-alert-bg: #143044;
+        --bs-alert-border-color: #2a6288;
+    }
+
+    html.theme-dark body.page-shipments .alert-success {
+        --bs-alert-color: #d4f5e4;
+        --bs-alert-bg: #143528;
+        --bs-alert-border-color: #2f7a52;
+    }
+
+    html.theme-dark body.page-shipments .alert-danger {
+        --bs-alert-color: #ffd6dc;
+        --bs-alert-bg: #3a1c22;
+        --bs-alert-border-color: #8a3a48;
+    }
+
+    html.theme-dark body.page-shipments .alert-warning {
+        --bs-alert-color: #ffe8b0;
+        --bs-alert-bg: #3a3014;
+        --bs-alert-border-color: #8a7030;
+    }
+
+    html.theme-dark body.page-shipments .alert-secondary {
+        --bs-alert-color: #e7eef6;
+        --bs-alert-bg: #1c2633;
+        --bs-alert-border-color: #314056;
+    }
+
+    html.theme-dark body.page-shipments .btn-outline-secondary {
+        --bs-btn-color: #d5deea;
+        --bs-btn-border-color: #8b9bb0;
+        --bs-btn-hover-color: #0e1622;
+        --bs-btn-hover-bg: #d5deea;
+        --bs-btn-hover-border-color: #d5deea;
+        --bs-btn-active-color: #0e1622;
+        --bs-btn-active-bg: #d5deea;
+        --bs-btn-active-border-color: #d5deea;
+        color: #d5deea;
+        border-color: #8b9bb0;
+    }
+
+    html.theme-dark body.page-shipments .btn-outline-primary {
+        --bs-btn-color: #9ecbff;
+        --bs-btn-border-color: #6ea8fe;
+        --bs-btn-hover-color: #0e1622;
+        --bs-btn-hover-bg: #9ecbff;
+        --bs-btn-hover-border-color: #9ecbff;
+        color: #9ecbff;
+        border-color: #6ea8fe;
+    }
+
+    html.theme-dark body.page-shipments .btn-outline-success {
+        --bs-btn-color: #8ee0b0;
+        --bs-btn-border-color: #5cbf88;
+        --bs-btn-hover-color: #0e1622;
+        --bs-btn-hover-bg: #8ee0b0;
+        --bs-btn-hover-border-color: #8ee0b0;
+        color: #8ee0b0;
+        border-color: #5cbf88;
+    }
+
+    html.theme-dark body.page-shipments .btn-outline-danger {
+        --bs-btn-color: #ffb4bc;
+        --bs-btn-border-color: #e06a76;
+        --bs-btn-hover-color: #0e1622;
+        --bs-btn-hover-bg: #ffb4bc;
+        --bs-btn-hover-border-color: #ffb4bc;
+        color: #ffb4bc;
+        border-color: #e06a76;
+    }
+
+    html.theme-dark body.page-shipments .btn-outline-dark {
+        --bs-btn-color: #e7eef6;
+        --bs-btn-border-color: #c5d0dc;
+        --bs-btn-hover-color: #0e1622;
+        --bs-btn-hover-bg: #e7eef6;
+        --bs-btn-hover-border-color: #e7eef6;
+        --bs-btn-active-color: #0e1622;
+        --bs-btn-active-bg: #e7eef6;
+        --bs-btn-active-border-color: #e7eef6;
+        color: #e7eef6;
+        border-color: #c5d0dc;
+    }
+
+    html.theme-dark body.page-shipments .pagination {
+        --bs-pagination-color: #9ecbff;
+        --bs-pagination-bg: #1a2533;
+        --bs-pagination-border-color: #314056;
+        --bs-pagination-hover-color: #ffffff;
+        --bs-pagination-hover-bg: #243044;
+        --bs-pagination-hover-border-color: #3d4e64;
+        --bs-pagination-focus-color: #ffffff;
+        --bs-pagination-focus-bg: #243044;
+        --bs-pagination-disabled-color: #8b9bb0;
+        --bs-pagination-disabled-bg: #141d2b;
+        --bs-pagination-disabled-border-color: #314056;
+    }
+
+    html.theme-dark body.page-shipments .table {
+        --bs-table-color: #e7eef6;
+        --bs-table-bg: #141d2b;
+        --bs-table-border-color: #314056;
+        --bs-table-striped-color: #e7eef6;
+        --bs-table-striped-bg: #1c2738;
+        color: #e7eef6;
+        border-color: #314056;
+    }
+
+    html.theme-dark body.page-shipments .table > :not(caption) > * > * {
+        color: #e7eef6;
+        border-color: #314056;
+    }
+
+    html.theme-dark body.page-shipments #shipment-table > tbody > tr > * {
+        background-color: #141d2b !important;
+        color: #e7eef6;
+        border-color: #314056 !important;
+    }
+
+    html.theme-dark body.page-shipments #shipment-table.table-striped > tbody > tr:nth-of-type(odd) > * {
+        background-color: #1c2738 !important;
+        color: #e7eef6;
+    }
+
+    html.theme-dark body.page-shipments #shipment-table tbody td.pick-cell {
+        color: #e7eef6 !important;
+    }
+
+    html.theme-dark body.page-shipments #shipment-table.table-striped > tbody > tr > td.pick-cell:hover,
+    html.theme-dark body.page-shipments #shipment-table.table-striped > tbody > tr > td.pick-cell.is-picked,
+    html.theme-dark body.page-shipments #shipment-table tbody td.pick-cell:hover,
+    html.theme-dark body.page-shipments #shipment-table tbody td.pick-cell.is-picked {
+        background-color: #1e3f66 !important;
+        color: #e7eef6 !important;
+        box-shadow: inset 0 0 0 2px #7eb6ff !important;
+    }
+
+    html.theme-dark body.page-shipments #shipment-table.table-striped > tbody > tr:nth-of-type(odd) > td.status-planned,
+    html.theme-dark body.page-shipments #shipment-table.table-striped > tbody > tr:nth-of-type(even) > td.status-planned,
+    html.theme-dark body.page-shipments #shipment-table > tbody > tr > td.status-planned,
+    html.theme-dark body.page-shipments #shipment-table select.load-status.is-planned,
+    html.theme-dark body.page-shipments #shipment-table .load-status.is-planned,
+    html.theme-dark body.page-shipments select.load-status.is-planned,
+    html.theme-dark body.page-shipments td.is-planned,
+    html.theme-dark body.page-shipments .filter-picked.is-planned,
+    html.theme-dark body.page-shipments .filter-picked.is-planned a,
+    html.theme-dark body.page-shipments .filter-option.is-planned,
+    html.theme-dark body.page-shipments .filter-option.is-planned label,
+    html.theme-dark body.page-shipments .filter-option.is-planned a {
+        --bs-table-bg: #5c3038;
+        --bs-table-accent-bg: #5c3038;
+        background: #5c3038 !important;
+        background-color: #5c3038 !important;
+        border-color: #c48992 !important;
+        color: #ffd6dc !important;
+        box-shadow: inset 0 0 0 9999px #5c3038 !important;
+    }
+
+    html.theme-dark body.page-shipments #shipment-table.table-striped > tbody > tr:nth-of-type(odd) > td.status-done,
+    html.theme-dark body.page-shipments #shipment-table.table-striped > tbody > tr:nth-of-type(even) > td.status-done,
+    html.theme-dark body.page-shipments #shipment-table > tbody > tr > td.status-done,
+    html.theme-dark body.page-shipments #shipment-table select.load-status.is-done,
+    html.theme-dark body.page-shipments #shipment-table .load-status.is-done,
+    html.theme-dark body.page-shipments select.load-status.is-done,
+    html.theme-dark body.page-shipments td.is-done,
+    html.theme-dark body.page-shipments .filter-picked.is-done,
+    html.theme-dark body.page-shipments .filter-picked.is-done a,
+    html.theme-dark body.page-shipments .filter-option.is-done,
+    html.theme-dark body.page-shipments .filter-option.is-done label,
+    html.theme-dark body.page-shipments .filter-option.is-done a {
+        --bs-table-bg: #1c4634;
+        --bs-table-accent-bg: #1c4634;
+        background: #1c4634 !important;
+        background-color: #1c4634 !important;
+        border-color: #6dba90 !important;
+        color: #c9f5dc !important;
+        box-shadow: inset 0 0 0 9999px #1c4634 !important;
+    }
+
+    html.theme-dark body.page-shipments select.load-status option[value="planned"] {
+        background-color: #5c3038;
+        color: #ffd6dc;
+    }
+
+    html.theme-dark body.page-shipments select.load-status option[value="done"] {
+        background-color: #1c4634;
+        color: #c9f5dc;
+    }
+
+    html.theme-dark body.page-shipments .col-filter-panel,
+    html.theme-dark body.page-shipments .col-filter-panel:popover-open,
+    html.theme-dark body.page-shipments .col-filter-head,
+    html.theme-dark body.page-shipments .col-filter-close,
+    html.theme-dark body.page-shipments .filter-picked {
+        background: #1a2533;
+        color: #e7eef6;
+        border-color: #3d4e64;
+    }
+
+    html.theme-dark body.page-shipments .col-filter-panel .filter-option,
+    html.theme-dark body.page-shipments .col-filter-panel .col-filter-all,
+    html.theme-dark body.page-shipments .col-filter-panel label {
+        color: #e7eef6;
+    }
+
+    html.theme-dark body.page-shipments .col-filter-panel input {
+        background: #121b28;
+        color: #e7eef6;
+        border: 1px solid #3d4e64;
+    }
+
+    html.theme-dark body.page-shipments .shipment-pdf {
+        background: #0e1622;
+        border-color: #314056;
+    }
+
+
+html.theme-light body.page-shipments select.load-status.is-planned,
+html.theme-light body.page-shipments select.load-status.is-done {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+}
