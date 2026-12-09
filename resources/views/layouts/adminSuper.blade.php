@@ -3,6 +3,49 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        (function () {
+            var key = 'omp-shipments-theme';
+            function read() {
+                try {
+                    var saved = localStorage.getItem(key);
+                    if (saved === 'light' || saved === 'dark') return saved;
+                } catch (e) {}
+                var match = document.cookie.match(/(?:^|; )omp_shipments_theme=(light|dark)/);
+                if (match) return match[1];
+                return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            function apply(theme, persist) {
+                var dark = theme === 'dark';
+                var root = document.documentElement;
+                root.classList.toggle('theme-dark', dark);
+                root.classList.toggle('theme-light', !dark);
+                root.style.colorScheme = dark ? 'only dark' : 'only light';
+                var meta = document.querySelector('meta[name="color-scheme"]');
+                if (meta) meta.setAttribute('content', dark ? 'dark' : 'only light');
+                if (persist) {
+                    try { localStorage.setItem(key, theme); } catch (e) {}
+                    document.cookie = 'omp_shipments_theme=' + theme + ';path=/;max-age=31536000;SameSite=Lax';
+                }
+                var button = document.getElementById('shipment-theme-toggle');
+                if (button) {
+                    button.textContent = dark ? 'Світла тема' : 'Темна тема';
+                    button.setAttribute('aria-pressed', dark ? 'true' : 'false');
+                }
+            }
+            apply(read(), false);
+            document.addEventListener('click', function (event) {
+                var button = event.target && event.target.closest && event.target.closest('#shipment-theme-toggle');
+                if (!button) return;
+                event.preventDefault();
+                event.stopPropagation();
+                apply(document.documentElement.classList.contains('theme-dark') ? 'light' : 'dark', true);
+            }, true);
+            document.addEventListener('DOMContentLoaded', function () {
+                apply(read(), false);
+            });
+        })();
+    </script>
 
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -20,14 +63,21 @@
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/left-nav-style.css') }}">
     <link href="{{ asset('css/appAdd.css') }}" rel="stylesheet">
+    @if (View::hasSection('body-class'))
+        <meta name="color-scheme" content="light">
+        <link href="{{ asset('css/shipments-theme.css') }}?v=20261209d" rel="stylesheet">
+    @endif
 </head>
-<body>
+<body class="@yield('body-class')">
     <div id="app">
         <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
             <div class="container">
                 <a class="navbar-brand" href="{{ url('/') }}">
                     {{ config('app.name', 'Laravel') }}
                 </a>
+                @if (View::hasSection('body-class'))
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="shipment-theme-toggle" aria-pressed="false">Тема</button>
+                @endif
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
                     <span class="navbar-toggler-icon"></span>
                 </button>
@@ -90,5 +140,7 @@
             @yield('content')
         </main>
     </div>
+
 </body>
+
 </html>
